@@ -28,4 +28,5 @@ const createMulterConfig = (folderName) => {
 }
 
 export const serviceUpload = createMulterConfig('services')
+export const vendorsProfileUpload = createMulterConfig('vendorsProfile')
 export default createMulterConfig
