@@ -4,6 +4,8 @@ import {connectDb} from './lib/db.js';
 import 'dotenv/config.js'
 import serviceRouter from './routes/service.route.js'
 import vendorProfileRoute from "./routes/vendorProfile.route.js";
+import dashboardRouter from "./routes/dashboard.route.js"
+import orderRouter from './routes/order.route.js'
 
 
 import path from 'path';
@@ -27,7 +29,8 @@ app.use('/uploads', express.static(path.join(__dirname, 'uploads')))
 app.use('/api/services', serviceRouter)
 app.use('/api/vendor',vendorRouter)
 app.use('/api/vendor-profile',vendorProfileRoute)
-
+app.use('/api/dashboard', dashboardRouter)
+app.use('/api/orders', orderRouter)
 
 app.get("/", (req, res) => {
   res.send("API Working");
